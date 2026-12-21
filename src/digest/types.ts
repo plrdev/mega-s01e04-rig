@@ -11,6 +11,8 @@ export type DigestRow = {
   runs: number;
   /** Number of lines for this job with status `retry`. */
   retries: number;
+  /** Number of lines for this job with status `fail`. `runs - retries - fails` is the `ok` count. */
+  fails: number;
   /** Status of the job's last line. */
   lastStatus: RunStatus;
   /** `error` of the most recent line for this job that has one, even if a later line is `ok`; `null` when no line has one. */

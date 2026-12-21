@@ -63,6 +63,7 @@ export const readNight: ReadNight = (runsDir, night) => {
         owner: line.owner,
         runs: 1,
         retries: line.status === 'retry' ? 1 : 0,
+        fails: line.status === 'fail' ? 1 : 0,
         lastStatus: line.status,
         lastError: line.error,
         firstAt: line.at,
@@ -73,6 +74,7 @@ export const readNight: ReadNight = (runsDir, night) => {
     row.owner = line.owner;
     row.runs++;
     if (line.status === 'retry') row.retries++;
+    if (line.status === 'fail') row.fails++;
     row.lastStatus = line.status;
     if (line.error !== null) row.lastError = line.error;
     row.lastAt = line.at;

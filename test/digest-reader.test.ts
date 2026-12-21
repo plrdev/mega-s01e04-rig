@@ -31,6 +31,7 @@ describe('readNight on runs/2026-10-28.jsonl', () => {
       owner: 'rook',
       runs: 4,
       retries: 3,
+      fails: 0,
       lastStatus: 'ok',
       lastError: 'upstream 503',
       firstAt: '2026-10-29T01:30:00+01:00',
@@ -46,7 +47,7 @@ describe('readNight on runs/2026-10-28.jsonl', () => {
   });
 
   it('keeps the failure and its error', () => {
-    expect(row('notes/backup')).toMatchObject({ runs: 1, lastStatus: 'fail', lastError: 'quota exceeded', owner: 'lane-07' });
+    expect(row('notes/backup')).toMatchObject({ runs: 1, fails: 1, lastStatus: 'fail', lastError: 'quota exceeded', owner: 'lane-07' });
   });
 
   it('keeps a row whose owner is null', () => {
@@ -95,6 +96,7 @@ describe('readNight edge cases', () => {
         owner: 'x',
         runs: 1,
         retries: 0,
+        fails: 0,
         lastStatus: 'ok',
         lastError: null,
         firstAt: '2026-01-03T01:00:00+02:00',
